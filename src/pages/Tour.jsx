@@ -348,7 +348,7 @@ export default function Tour() {
                       You've seen the art — now find out which one <em>you</em> are.
                     </p>
                     <p className="mt-2 text-sm font-light text-ink/60">
-                      Five quick questions. One meme. Discover your digital personality and take home a souvenir ticket with your result.
+                      Nine quick questions. One meme. Discover your digital personality and take home a souvenir ticket with your result.
                     </p>
                     <div className="mt-5 flex flex-wrap gap-3">
                       <Link
