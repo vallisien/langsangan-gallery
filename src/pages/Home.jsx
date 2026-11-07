@@ -105,7 +105,7 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="relative z-30 lg:max-w-[55%]">
+          <div className="relative z-30 lg:max-w-[60%]">
             <motion.p {...fadeUp(0)} className="text-xs uppercase tracking-[0.35em] text-crimson">
               Now open · Free admission
             </motion.p>
@@ -123,24 +123,24 @@ export default function Home() {
               "A permanent collection of the Philippines' finest digital artifacts, curated with far more seriousness than they deserve."
             </motion.p>
 
-            <motion.div {...fadeUp(0.9)} className="mt-10 flex flex-wrap items-center gap-3">
+            <motion.div {...fadeUp(0.9)} className="mt-10 flex flex-wrap items-center gap-2">
               <a
                 href="#wings"
-                className="inline-flex items-center justify-center bg-ink px-6 py-3 text-sm uppercase tracking-widest text-cream transition hover:bg-sun hover:text-ink"
+                className="inline-flex items-center justify-center bg-ink px-5 py-2.5 text-xs uppercase tracking-widest text-cream transition hover:bg-sun hover:text-ink"
               >
                 Enter the galleries
               </a>
               <Link
                 to="/tour"
-                className="inline-flex items-center justify-center border border-ink px-6 py-3 text-sm uppercase tracking-widest text-ink transition hover:bg-crimson hover:text-cream"
+                className="inline-flex items-center justify-center border border-ink px-5 py-2.5 text-xs uppercase tracking-widest text-ink transition hover:bg-crimson hover:text-cream"
               >
-                Take the guided tour
+                Guided tour
               </Link>
               <a
                 href="#masterpiece"
-                className="inline-flex items-center justify-center border border-ink px-6 py-3 text-sm uppercase tracking-widest text-ink transition hover:bg-flagblue hover:text-cream"
+                className="inline-flex items-center justify-center border border-ink px-5 py-2.5 text-xs uppercase tracking-widest text-ink transition hover:bg-flagblue hover:text-cream"
               >
-                See the masterpiece
+                See masterpiece
               </a>
             </motion.div>
           </div>
