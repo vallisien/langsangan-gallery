@@ -10,7 +10,7 @@ const eras = [
     title: 'The Text Brigade Era',
     subtitle: 'SMS · Forwarded Emails · Chain Messages',
     summary:
-      'Before Facebook, Filipino humor lived in the inbox. Jokes, hugot lines, and prayer chains were forwarded by the millions — the Philippines was the undisputed texting capital of the world. Comedy traveled at Php 1 per SMS.',
+      'Before Facebook, Filipino humor lived in the inbox. Jokes, hugot lines, and prayer chains were forwarded by the millions — the Philippines was the undisputed texting capital of the world. Comedy traveled at ₱1 per SMS.',
     artifacts: [],
     stat: '~300M texts sent daily in PH (2004)',
     preview: '/memes/1.jpg',
@@ -99,9 +99,9 @@ const eras = [
 function MobileEraCard({ era, index }) {
   return (
     <motion.li
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
+      viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
       onViewportEnter={() => playSound('hover')}
       className="overflow-hidden rounded-xl border border-ink/10 bg-white shadow-md"
@@ -173,7 +173,7 @@ function DesktopEraRow({ era, index }) {
       <motion.div
         initial={{ scale: 0, opacity: 0 }}
         whileInView={{ scale: 1, opacity: 1 }}
-        viewport={{ once: true, margin: '-80px' }}
+        viewport={{ once: true, amount: 0.5 }}
         transition={{ type: 'spring', stiffness: 400, damping: 18, delay: 0.1 }}
         className="absolute left-1/2 top-3 z-10 -translate-x-1/2"
       >
@@ -187,7 +187,7 @@ function DesktopEraRow({ era, index }) {
       <motion.div
         initial={{ opacity: 0, x: isLeft ? -50 : 50, y: 20 }}
         whileInView={{ opacity: 1, x: 0, y: 0 }}
-        viewport={{ once: true, margin: '-80px' }}
+        viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
         onViewportEnter={() => playSound('hover')}
         className={isLeft ? 'col-start-1 pr-8 text-right' : 'col-start-2 pl-8'}
@@ -239,7 +239,7 @@ function DesktopEraRow({ era, index }) {
         <motion.div
           initial={{ opacity: 0, x: isLeft ? 50 : -50, y: 20 }}
           whileInView={{ opacity: 1, x: 0, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
           className={isLeft ? 'col-start-2 pl-8' : 'col-start-1 row-start-1 pr-8'}
         >
@@ -277,7 +277,7 @@ export default function Timeline() {
           How Pinoy Humor Traveled
         </h1>
         <p className="mt-4 max-w-2xl text-base font-light text-ink/70 sm:mt-6 sm:text-lg">
-          From P1 text messages to viral TikTok soundbites — two decades of Filipino internet culture, preserved as digital folklore.
+          From ₱1 text messages to viral TikTok soundbites — two decades of Filipino internet culture, preserved as digital folklore.
         </p>
       </motion.div>
 

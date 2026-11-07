@@ -59,9 +59,9 @@ export default function Home() {
   const pick = (i) => memes[i % memes.length]
 
   const floaters = [
-    { meme: pick(0), depth: 40, rot: 6, dur: 6, className: 'right-[3%] top-[4%] w-52' },
-    { meme: pick(2), depth: 75, rot: -8, dur: 7.5, className: 'right-[24%] top-[38%] w-44' },
-    { meme: pick(4), depth: 25, rot: 4, dur: 5.5, className: 'right-[1%] bottom-[2%] w-48' },
+    { meme: pick(0), depth: 40, rot: 6, dur: 6, className: 'right-[6%] top-[4%] w-52' },
+    { meme: pick(2), depth: 75, rot: -8, dur: 7.5, className: 'right-[28%] top-[38%] w-44' },
+    { meme: pick(4), depth: 25, rot: 4, dur: 5.5, className: 'right-[4%] bottom-[2%] w-48' },
   ]
 
   const onHeroMove = (e) => {
@@ -86,7 +86,7 @@ export default function Home() {
   return (
     <>
       {/* ───────── HERO ───────── */}
-      <section onMouseMove={onHeroMove} className="relative overflow-hidden min-h-[calc(100vh-4rem)] flex flex-col justify-center">
+      <section onMouseMove={onHeroMove} className="relative overflow-hidden h-[calc(100vh-4rem)] flex flex-col justify-center">
         {/* Video background */}
         <video
           autoPlay
@@ -97,20 +97,20 @@ export default function Home() {
           src="/hero_bg.mp4"
         />
         {/* Gradient overlay so text stays legible */}
-        <div className="absolute inset-0 bg-linear-to-r from-[#FFFDF8] via-[#FFFDF8]/50 to-transparent" />
-        <div className="relative mx-auto max-w-6xl px-5 pb-24 pt-16 sm:pt-24">
+        <div className="absolute inset-0 bg-[#FFFDF8]/60 sm:bg-transparent sm:bg-linear-to-r sm:from-[#FFFDF8] sm:via-[#FFFDF8]/50 sm:to-transparent" />
+        <div className="relative w-full max-w-6xl mx-auto px-5 pb-12 pt-10 sm:pt-14">
           <div className="absolute inset-0 z-20 hidden lg:block">
             {floaters.map((f, i) => (
               <Floating key={i} {...f} mx={mx} my={my} delay={base + 0.8 + i * 0.25} />
             ))}
           </div>
 
-          <div className="relative z-30 lg:max-w-[55%]">
+          <div className="relative z-30 max-w-[90%] sm:max-w-[70%] lg:max-w-[52%]">
             <motion.p {...fadeUp(0)} className="text-xs uppercase tracking-[0.35em] text-crimson">
               Now open · Free admission
             </motion.p>
 
-            <h1 className="mt-4 font-display text-4xl font-black leading-[0.95] sm:text-6xl lg:text-9xl">
+            <h1 className="mt-4 font-display text-5xl font-black leading-[0.95] sm:text-7xl lg:text-9xl">
               <RevealText as="span" text="Lansangan" className="block" delay={base + 0.1} />
               <RevealText as="span" text="Gallery" className="block italic text-crimson" delay={base + 0.35} />
             </h1>
@@ -123,24 +123,24 @@ export default function Home() {
               "A permanent collection of the Philippines' finest digital artifacts, curated with far more seriousness than they deserve."
             </motion.p>
 
-            <motion.div {...fadeUp(0.9)} className="mt-10 flex flex-wrap items-center gap-3">
+            <motion.div {...fadeUp(0.9)} className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href="#wings"
-                className="inline-flex items-center justify-center bg-ink px-6 py-3 text-xs uppercase tracking-widest text-cream transition hover:bg-sun hover:text-ink"
+                className="inline-flex items-center justify-center bg-ink px-6 py-3 text-sm uppercase tracking-widest text-cream transition hover:bg-sun hover:text-ink"
               >
                 Enter the galleries
               </a>
               <Link
                 to="/tour"
-                className="inline-flex items-center justify-center border border-ink px-6 py-3 text-xs uppercase tracking-widest text-ink transition hover:bg-crimson hover:text-cream"
+                className="inline-flex items-center justify-center border border-ink px-6 py-3 text-sm uppercase tracking-widest text-ink transition hover:bg-crimson hover:text-cream"
               >
-                Guided tour
+                Take the guided tour
               </Link>
               <a
                 href="#masterpiece"
-                className="text-xs uppercase tracking-widest text-ink/60 underline underline-offset-4 transition hover:text-crimson"
+                className="inline-flex items-center gap-1.5 text-sm uppercase tracking-widest text-ink/60 underline underline-offset-4 transition hover:text-crimson"
               >
-                See masterpiece
+                See the masterpiece <ArrowRight size={13} />
               </a>
             </motion.div>
           </div>
@@ -215,7 +215,7 @@ export default function Home() {
             >
               <div className="relative mx-auto max-w-lg">
                 <span className="absolute -top-3 left-1/2 z-10 h-3 w-3 -translate-x-1/2 rounded-full bg-sun" />
-                <MemeFrame meme={featured} className="p-5 sm:p-8" />
+                <MemeFrame meme={featured} playable className="p-5 sm:p-8" />
               </div>
             </motion.div>
 

@@ -79,8 +79,8 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden items-center gap-6 lg:flex">
-            <ul className="flex items-center gap-6">
+          <div className="hidden items-center gap-4 lg:flex">
+            <ul className="flex items-center gap-4">
               <li>
                 <NavLink to="/" end className={desktopLink}>Lobby</NavLink>
               </li>
@@ -109,15 +109,25 @@ export default function Navbar() {
                   </ul>
                 )}
               </li>
-              {links.slice(1, 5).map((l) => (
-                <li key={l.to}>
-                  <NavLink to={l.to} className={desktopLink}>{l.label}</NavLink>
-                </li>
-              ))}
+              <li>
+                <NavLink to="/timeline" className={desktopLink}>Timeline</NavLink>
+              </li>
+              <li>
+                <NavLink to="/tour" className={desktopLink}>Guided Tour</NavLink>
+              </li>
+              <li>
+                <NavLink to="/quiz" className={desktopLink}>Quiz</NavLink>
+              </li>
+              <li>
+                <NavLink to="/guestbook" className={desktopLink}>Guestbook</NavLink>
+              </li>
+              <li>
+                <NavLink to="/about" className={desktopLink}>About</NavLink>
+              </li>
             </ul>
             <Link
               to="/ticket"
-              className="flex items-center gap-2 bg-ink px-4 py-2 text-xs uppercase tracking-widest text-cream transition hover:bg-crimson"
+              className="flex shrink-0 items-center gap-2 bg-ink px-4 py-2 text-xs uppercase tracking-widest text-cream transition hover:bg-crimson"
             >
               <Ticket size={14} /> Get ticket
             </Link>
