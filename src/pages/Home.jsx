@@ -123,22 +123,22 @@ export default function Home() {
               "A permanent collection of the Philippines' finest digital artifacts, curated with far more seriousness than they deserve."
             </motion.p>
 
-            <motion.div {...fadeUp(0.9)} className="mt-10 flex flex-wrap items-center gap-2">
+            <motion.div {...fadeUp(0.9)} className="mt-10 flex flex-wrap items-center gap-3">
               <a
                 href="#wings"
-                className="inline-flex items-center justify-center bg-ink px-5 py-2.5 text-xs uppercase tracking-widest text-cream transition hover:bg-sun hover:text-ink"
+                className="inline-flex items-center justify-center bg-ink px-6 py-3 text-xs uppercase tracking-widest text-cream transition hover:bg-sun hover:text-ink"
               >
                 Enter the galleries
               </a>
               <Link
                 to="/tour"
-                className="inline-flex items-center justify-center border border-ink px-5 py-2.5 text-xs uppercase tracking-widest text-ink transition hover:bg-crimson hover:text-cream"
+                className="inline-flex items-center justify-center border border-ink px-6 py-3 text-xs uppercase tracking-widest text-ink transition hover:bg-crimson hover:text-cream"
               >
                 Guided tour
               </Link>
               <a
                 href="#masterpiece"
-                className="inline-flex items-center justify-center border border-ink px-5 py-2.5 text-xs uppercase tracking-widest text-ink transition hover:bg-flagblue hover:text-cream"
+                className="text-xs uppercase tracking-widest text-ink/60 underline underline-offset-4 transition hover:text-crimson"
               >
                 See masterpiece
               </a>
