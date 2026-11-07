@@ -121,7 +121,7 @@ export const memes = [
   },
   {
     id: 'bakit-parang-kasalanan-ko',
-    title: 'Bakit Parang Kasalanan ko?',
+    title: 'Bakit Parang Kasalanan Ko?',
     wing: 'avant-garde',
     image: '/memes/bakit parang kasalanan ko.mp4',
     source: 'Four Sisters and a Wedding (Movie) / Star Cinema',
