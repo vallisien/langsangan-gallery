@@ -842,7 +842,7 @@ export const memes = [
   },
   {
     id: 'buntis-ba-si-marian',
-    title: 'Buntis Ba Si Marian Rivera, Karylle?',
+    title: 'Buntis Ba Si Marian Rivera?',
     wing: 'avant-garde',
     image: '/memes/buntis ba si marian.mp4',
     source: 'Showbiz Press Conferences / Broadcast Entertainment News Archives',
