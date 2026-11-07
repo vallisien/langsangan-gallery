@@ -69,9 +69,9 @@ export default function Wing() {
         </p>
       </motion.header>
 
-      <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 columns-1 gap-8 sm:columns-2 lg:columns-3">
         {items.map((m, i) => (
-          <div key={m.id}>
+          <div key={m.id} className="mb-8 break-inside-avoid">
             <MemeCard meme={m} index={i} />
           </div>
         ))}
