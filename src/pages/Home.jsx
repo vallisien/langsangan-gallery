@@ -105,12 +105,12 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="relative z-30 lg:max-w-[60%]">
+          <div className="relative z-30 lg:max-w-[55%]">
             <motion.p {...fadeUp(0)} className="text-xs uppercase tracking-[0.35em] text-crimson">
               Now open · Free admission
             </motion.p>
 
-            <h1 className="mt-4 font-display text-5xl font-black leading-[0.95] sm:text-7xl lg:text-9xl">
+            <h1 className="mt-4 font-display text-4xl font-black leading-[0.95] sm:text-6xl lg:text-9xl">
               <RevealText as="span" text="Lansangan" className="block" delay={base + 0.1} />
               <RevealText as="span" text="Gallery" className="block italic text-crimson" delay={base + 0.35} />
             </h1>
