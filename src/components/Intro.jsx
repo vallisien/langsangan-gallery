@@ -68,7 +68,7 @@ export default function Intro({ onEnter }) {
             <motion.img
               src="/Lansangan Gallery_Logo.png"
               alt="Lansangan Gallery"
-              className="h-16 w-16 shrink-0 sm:h-40 sm:w-40 md:h-56 md:w-56"
+              className="h-28 w-28 shrink-0 sm:h-40 sm:w-40 md:h-56 md:w-56"
               initial={{ opacity: 0, scale: 0.7 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
