@@ -123,7 +123,7 @@ export default function Home() {
               "A permanent collection of the Philippines' finest digital artifacts, curated with far more seriousness than they deserve."
             </motion.p>
 
-            <motion.div {...fadeUp(0.9)} className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <motion.div {...fadeUp(0.9)} className="mt-10 flex flex-wrap items-center gap-3">
               <a
                 href="#wings"
                 className="inline-flex items-center justify-center bg-ink px-6 py-3 text-sm uppercase tracking-widest text-cream transition hover:bg-sun hover:text-ink w-full sm:w-auto"
