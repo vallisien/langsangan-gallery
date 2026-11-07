@@ -184,7 +184,7 @@ export default function Quiz() {
                 className="px-6 py-5 text-center sm:px-10 sm:py-7"
                 style={{ backgroundColor: accentColor }}
               >
-                <h2 className="font-display text-4xl font-black leading-tight text-cream break-words sm:text-5xl">
+                <h2 className="font-display text-4xl font-black leading-tight text-cream wrap-break-words sm:text-5xl">
                   {result.title}
                 </h2>
               </div>

@@ -44,7 +44,7 @@ export default function RelatabilityMeter({ id }) {
             onMouseEnter={() => setHover(n)}
             onClick={() => rate(n)}
             aria-label={`${n}/5`}
-            className={`min-h-[44px] flex-1 transition-all duration-300 sm:min-h-0 sm:h-3 hover:scale-y-150 ${n <= shown ? 'bg-sun' : 'bg-cream/20'}`}
+            className={`min-h-44px flex-1 transition-all duration-300 sm:min-h-0 sm:h-3 hover:scale-y-150 ${n <= shown ? 'bg-sun' : 'bg-cream/20'}`}
           />
         ))}
       </div>

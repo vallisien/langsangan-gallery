@@ -55,6 +55,7 @@ export default function Tour() {
     // After curtain fully closes (0.5s), swap content then open
     setTimeout(() => {
       setI(next)
+      window.scrollTo({ top: 0, behavior: 'instant' })
       setPhase('opening')
       // After curtain fully opens (0.5s), go idle
       setTimeout(() => setPhase('idle'), 500)

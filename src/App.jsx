@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Routes, Route, Link, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import Navbar from './components/Navbar'
@@ -22,6 +22,21 @@ import { introState } from './lib/intro'
 
 const page = (el) => <PageTransition>{el}</PageTransition>
 
+// Don't scroll to top when navigating back to a wing — Wing.jsx handles scroll restoration
+function useScrollReset() {
+  const location = useLocation()
+  useEffect(() => {
+    if (!location.pathname.startsWith('/wing/')) {
+      window.scrollTo(0, 0)
+    }
+  }, [location.pathname])
+}
+
+function ScrollReset() {
+  useScrollReset()
+  return null
+}
+
 export default function App() {
   const location = useLocation()
   const [entered, setEntered] = useState(introState.played)
@@ -36,10 +51,11 @@ export default function App() {
       <Guard />
       <LightsToggle dark={dark} setDark={setDark} />
       <Navbar />
+      <ScrollReset />
 
       <main className="flex-1">
         {/* Pages only mount after the visitor enters the gallery */}
-        <AnimatePresence mode="wait" initial={false} onExitComplete={() => window.scrollTo(0, 0)}>
+        <AnimatePresence mode="wait" initial={false} onExitComplete={() => {}}>
           {entered && (
             <Routes location={location} key={location.pathname}>
               <Route path="/" element={page(<Home />)} />

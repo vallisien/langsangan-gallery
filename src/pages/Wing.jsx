@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import MemeCard from '../components/MemeCard'
@@ -7,6 +8,32 @@ import { wings, memes, getWing } from '../data/memes'
 export default function Wing() {
   const { slug } = useParams()
   const wing = getWing(slug)
+  const scrollKey = `wing-scroll-${slug}`
+  const didRestore = useRef(false)
+
+  // Restore scroll position when returning to this wing
+  useEffect(() => {
+    if (didRestore.current) return
+    didRestore.current = true
+    const saved = sessionStorage.getItem(scrollKey)
+    if (saved) {
+      requestAnimationFrame(() => window.scrollTo({ top: parseInt(saved), behavior: 'instant' }))
+    }
+  }, [scrollKey])
+
+  // Save scroll position when leaving this wing
+  useEffect(() => {
+    const save = () => sessionStorage.setItem(scrollKey, String(window.scrollY))
+    window.addEventListener('beforeunload', save)
+    // Also save on any click that leads away (React Router navigations)
+    const handleClick = () => save()
+    document.addEventListener('click', handleClick)
+    return () => {
+      save()
+      window.removeEventListener('beforeunload', save)
+      document.removeEventListener('click', handleClick)
+    }
+  }, [scrollKey])
 
   if (!wing) {
     return (
