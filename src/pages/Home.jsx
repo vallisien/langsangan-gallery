@@ -126,19 +126,19 @@ export default function Home() {
             <motion.div {...fadeUp(0.9)} className="mt-10 flex flex-wrap items-center gap-3">
               <a
                 href="#wings"
-                className="inline-flex items-center justify-center bg-ink px-6 py-3 text-sm uppercase tracking-widest text-cream transition hover:bg-sun hover:text-ink w-full sm:w-auto"
+                className="inline-flex items-center justify-center bg-ink px-6 py-3 text-sm uppercase tracking-widest text-cream transition hover:bg-sun hover:text-ink"
               >
                 Enter the galleries
               </a>
               <Link
                 to="/tour"
-                className="inline-flex items-center justify-center border border-ink px-6 py-3 text-sm uppercase tracking-widest text-ink transition hover:bg-crimson hover:text-cream w-full sm:w-auto"
+                className="inline-flex items-center justify-center border border-ink px-6 py-3 text-sm uppercase tracking-widest text-ink transition hover:bg-crimson hover:text-cream"
               >
                 Take the guided tour
               </Link>
               <a
                 href="#masterpiece"
-                className="inline-flex items-center justify-center border border-ink px-6 py-3 text-sm uppercase tracking-widest text-ink transition hover:bg-flagblue hover:text-cream w-full sm:w-auto"
+                className="inline-flex items-center justify-center border border-ink px-6 py-3 text-sm uppercase tracking-widest text-ink transition hover:bg-flagblue hover:text-cream"
               >
                 See the masterpiece
               </a>
