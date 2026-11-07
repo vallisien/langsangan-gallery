@@ -23,7 +23,7 @@ export default function Wing() {
   const number = wings.findIndex((w) => w.slug === slug) + 1
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-16">
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-5 sm:py-16">
       <motion.header
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
@@ -42,9 +42,9 @@ export default function Wing() {
         </p>
       </motion.header>
 
-      <div className="mt-12 columns-1 gap-10 sm:columns-2 lg:columns-3">
+      <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((m, i) => (
-          <div key={m.id} className="mb-10 break-inside-avoid">
+          <div key={m.id}>
             <MemeCard meme={m} index={i} />
           </div>
         ))}
