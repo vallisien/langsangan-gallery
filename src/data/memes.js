@@ -313,7 +313,7 @@ export const memes = [
   },
   {
     id: 'hello-po-team-ryzza',
-    title: 'Hello Po Team Ryzza',
+    title: 'Hello Po, Team Ryzza',
     wing: 'avant-garde',
     image: '/memes/hello po team ryzza.mp4',
     source: 'YouTube / Facebook Vlogs / TikTok Audio Parodies',
