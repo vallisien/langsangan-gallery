@@ -63,19 +63,19 @@ export default function Intro({ onEnter }) {
           exit={{ opacity: 0, scale: 1.15 }}
           transition={{ duration: 0.5 }}
         >
-          {/* Logo + title side by side */}
-          <div className="flex items-center gap-4 sm:gap-6">
+          {/* Logo + title side by side on sm+, stacked on mobile */}
+          <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-center sm:gap-6">
             <motion.img
               src="/Lansangan Gallery_Logo.png"
               alt="Lansangan Gallery"
-              className="h-20 w-20 shrink-0 sm:h-40 sm:w-40 md:h-56 md:w-56"
+              className="h-16 w-16 shrink-0 sm:h-40 sm:w-40 md:h-56 md:w-56"
               initial={{ opacity: 0, scale: 0.7 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             />
-            <div className="text-left">
-              {word('LANSANGAN', 'font-display text-5xl font-black text-cream sm:text-8xl', 0.2)}
-              {word('GALLERY', 'font-display text-5xl font-black italic text-sun sm:text-8xl', 0.65)}
+            <div className="text-center sm:text-left">
+              {word('LANSANGAN', 'font-display text-4xl font-black text-cream sm:text-8xl justify-center sm:justify-start', 0.2)}
+              {word('GALLERY', 'font-display text-4xl font-black italic text-sun sm:text-8xl justify-center sm:justify-start', 0.65)}
             </div>
           </div>
           <motion.p
