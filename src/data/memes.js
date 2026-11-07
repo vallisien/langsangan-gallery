@@ -1096,7 +1096,7 @@ export const memes = [
   },
   {
     id: 'bobo',
-    title: 'B*bo!',
+    title: 'Mga B*bo!',
     wing: 'social-realism',
     image: '/memes/bobo.mp4',
     source: 'Broadcast News Footage / Baguio City Protests',

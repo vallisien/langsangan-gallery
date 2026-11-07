@@ -262,6 +262,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.6, delay: (i % 2) * 0.12, ease: [0.22, 1, 0.36, 1] }}
+                className="flex flex-col"
               >
                 <Link
                   to={`/wing/${w.slug}`}
