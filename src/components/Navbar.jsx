@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, Volume2, VolumeX, ChevronDown, Ticket, ArrowRight } from 'lucide-react'
+import { Menu, X, Volume2, VolumeX, ChevronDown, Ticket, ArrowRight, Moon, Sun } from 'lucide-react'
 import { wings } from '../data/memes'
 import { useMuted, setMuted, initAudio, playSound } from '../lib/sound'
 
@@ -17,7 +17,7 @@ const desktopLink = ({ isActive }) =>
     isActive ? 'font-semibold text-crimson' : 'text-ink/80'
   }`
 
-export default function Navbar() {
+export default function Navbar({ dark, setDark }) {
   const muted = useMuted()
   const [open, setOpen] = useState(false)
   const [wingsOpen, setWingsOpen] = useState(false)
@@ -28,7 +28,6 @@ export default function Navbar() {
     setWingsOpen(false)
   }
 
-  // Close menu on route change
   useState(() => { close() }, [location.pathname])
 
   const links = [
@@ -47,20 +46,20 @@ export default function Navbar() {
     if (!next) playSound('click')
   }
 
-  const SoundToggle = ({ className = '' }) => (
-    <button
-      onClick={toggleSound}
-      aria-label="Toggle sound"
-      className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs uppercase tracking-widest transition ${
-        muted
-          ? 'border-ink/30 text-ink/40 hover:border-crimson hover:text-crimson'
-          : 'border-sun bg-sun/10 text-ink hover:bg-sun/30'
-      } ${className}`}
-    >
-      {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
-      <span>{muted ? 'Muted' : 'Music on'}</span>
-    </button>
-  )
+  const toggleDark = () => {
+    const next = !dark
+    setDark(next)
+    playSound(next ? 'lightsOff' : 'lightsOn')
+    window.dispatchEvent(new CustomEvent('guard', { detail: next ? 'dark' : 'on' }))
+  }
+
+  // Shared icon button style
+  const iconBtn = (active) =>
+    `flex h-9 w-9 items-center justify-center rounded-full border transition ${
+      active
+        ? 'border-sun bg-sun/10 text-ink hover:bg-sun/30'
+        : 'border-ink/30 text-ink/40 hover:border-crimson hover:text-crimson'
+    }`
 
   return (
     <>
@@ -79,7 +78,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden items-center gap-4 lg:flex">
+          <div className="hidden items-center gap-3 lg:flex">
             <ul className="flex items-center gap-4">
               <li>
                 <NavLink to="/" end className={desktopLink}>Lobby</NavLink>
@@ -109,44 +108,38 @@ export default function Navbar() {
                   </ul>
                 )}
               </li>
-              <li>
-                <NavLink to="/timeline" className={desktopLink}>Timeline</NavLink>
-              </li>
-              <li>
-                <NavLink to="/tour" className={desktopLink}>Guided Tour</NavLink>
-              </li>
-              <li>
-                <NavLink to="/quiz" className={desktopLink}>Quiz</NavLink>
-              </li>
-              <li>
-                <NavLink to="/guestbook" className={desktopLink}>Guestbook</NavLink>
-              </li>
-              <li>
-                <NavLink to="/about" className={desktopLink}>About</NavLink>
-              </li>
+              <li><NavLink to="/timeline" className={desktopLink}>Timeline</NavLink></li>
+              <li><NavLink to="/tour" className={desktopLink}>Guided Tour</NavLink></li>
+              <li><NavLink to="/quiz" className={desktopLink}>Quiz</NavLink></li>
+              <li><NavLink to="/guestbook" className={desktopLink}>Guestbook</NavLink></li>
+              <li><NavLink to="/about" className={desktopLink}>About</NavLink></li>
             </ul>
+
             <Link
               to="/ticket"
               className="flex shrink-0 items-center gap-2 bg-ink px-4 py-2 text-xs uppercase tracking-widest text-cream transition hover:bg-crimson"
             >
               <Ticket size={14} /> Get ticket
             </Link>
-            <SoundToggle />
+
+            {/* Sound icon */}
+            <button onClick={toggleSound} aria-label="Toggle sound" className={iconBtn(!muted)}>
+              {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+            </button>
+
+            {/* Dark mode icon */}
+            <button onClick={toggleDark} aria-label="Toggle dark mode" className={iconBtn(dark)}>
+              {dark ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
           </div>
 
           {/* Mobile controls */}
           <div className="flex items-center gap-2 lg:hidden">
-            {/* Icon-only sound toggle for mobile navbar */}
-            <button
-              onClick={toggleSound}
-              aria-label="Toggle sound"
-              className={`flex h-10 w-10 items-center justify-center rounded-full border transition ${
-                muted
-                  ? 'border-ink/30 text-ink/40 hover:border-crimson hover:text-crimson'
-                  : 'border-sun bg-sun/10 text-ink hover:bg-sun/30'
-              }`}
-            >
+            <button onClick={toggleSound} aria-label="Toggle sound" className={iconBtn(!muted)}>
               {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+            </button>
+            <button onClick={toggleDark} aria-label="Toggle dark mode" className={iconBtn(dark)}>
+              {dark ? <Sun size={16} /> : <Moon size={16} />}
             </button>
             <button
               onClick={() => setOpen(!open)}
@@ -169,11 +162,10 @@ export default function Navbar() {
         </nav>
       </header>
 
-      {/* Mobile full-screen menu overlay */}
+      {/* Mobile drawer */}
       <AnimatePresence>
         {open && (
           <>
-            {/* Backdrop */}
             <motion.div
               key="backdrop"
               initial={{ opacity: 0 }}
@@ -183,8 +175,6 @@ export default function Navbar() {
               onClick={close}
               className="fixed inset-0 z-40 bg-ink/40 backdrop-blur-sm lg:hidden"
             />
-
-            {/* Drawer panel */}
             <motion.div
               key="drawer"
               initial={{ x: '100%' }}
@@ -193,7 +183,6 @@ export default function Navbar() {
               transition={{ type: 'spring', stiffness: 300, damping: 30 }}
               className="fixed right-0 top-0 bottom-0 z-50 flex w-[85vw] max-w-sm flex-col bg-[#FFFDF8] shadow-2xl lg:hidden"
             >
-              {/* Drawer header */}
               <div className="flex items-center justify-between border-b border-ink/10 px-6 py-4">
                 <Link to="/" onClick={close} className="flex items-center gap-2">
                   <img src="/Lansangan Gallery_Logo.png" alt="" className="h-7 w-7 mix-blend-multiply" />
@@ -201,39 +190,18 @@ export default function Navbar() {
                     LANSANGAN <span className="text-crimson">GALLERY</span>
                   </span>
                 </Link>
-                <button
-                  onClick={close}
-                  aria-label="Close menu"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/20 transition hover:bg-sun"
-                >
+                <button onClick={close} aria-label="Close menu" className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/20 transition hover:bg-sun">
                   <X size={18} />
                 </button>
               </div>
 
-              {/* Scrollable nav content */}
               <div className="flex-1 overflow-y-auto px-6 py-6">
-
-                {/* Main links */}
                 <p className="mb-3 text-[10px] uppercase tracking-[0.3em] text-ink/40">Navigate</p>
                 <ul className="space-y-1">
                   {links.map((l, i) => (
-                    <motion.li
-                      key={l.to}
-                      initial={{ opacity: 0, x: 20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.05 + i * 0.04 }}
-                    >
-                      <NavLink
-                        to={l.to}
-                        end={l.end}
-                        onClick={close}
-                        className={({ isActive }) =>
-                          `group flex items-center justify-between rounded-lg px-4 py-3 text-sm font-medium transition ${
-                            isActive
-                              ? 'bg-crimson/10 text-crimson'
-                              : 'text-ink hover:bg-sun/40'
-                          }`
-                        }
+                    <motion.li key={l.to} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 + i * 0.04 }}>
+                      <NavLink to={l.to} end={l.end} onClick={close}
+                        className={({ isActive }) => `group flex items-center justify-between rounded-lg px-4 py-3 text-sm font-medium transition ${isActive ? 'bg-crimson/10 text-crimson' : 'text-ink hover:bg-sun/40'}`}
                       >
                         {l.label}
                         <ArrowRight size={14} className="opacity-0 transition group-hover:opacity-100" />
@@ -242,26 +210,13 @@ export default function Navbar() {
                   ))}
                 </ul>
 
-                {/* Wings section */}
                 <div className="mt-8">
                   <p className="mb-3 text-[10px] uppercase tracking-[0.3em] text-ink/40">Exhibition Wings</p>
                   <ul className="space-y-1">
                     {wings.map((w, i) => (
-                      <motion.li
-                        key={w.slug}
-                        initial={{ opacity: 0, x: 20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.25 + i * 0.05 }}
-                      >
-                        <Link
-                          to={`/wing/${w.slug}`}
-                          onClick={close}
-                          className="group flex items-center gap-3 rounded-lg px-4 py-3 text-sm transition hover:bg-sun/40"
-                        >
-                          <span
-                            className="h-3 w-3 shrink-0 rounded-full"
-                            style={{ backgroundColor: wingColors[w.slug] }}
-                          />
+                      <motion.li key={w.slug} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25 + i * 0.05 }}>
+                        <Link to={`/wing/${w.slug}`} onClick={close} className="group flex items-center gap-3 rounded-lg px-4 py-3 text-sm transition hover:bg-sun/40">
+                          <span className="h-3 w-3 shrink-0 rounded-full" style={{ backgroundColor: wingColors[w.slug] }} />
                           <span className="flex-1 font-medium text-ink">{w.short}</span>
                           <span className="text-xs text-ink/40">{w.subtitle}</span>
                         </Link>
@@ -271,16 +226,10 @@ export default function Navbar() {
                 </div>
               </div>
 
-              {/* Drawer footer */}
-              <div className="border-t border-ink/10 px-6 py-5 space-y-3">
-                <Link
-                  to="/ticket"
-                  onClick={close}
-                  className="flex w-full items-center justify-center gap-2 bg-ink py-3 text-sm uppercase tracking-widest text-cream transition hover:bg-crimson"
-                >
+              <div className="border-t border-ink/10 px-6 py-5">
+                <Link to="/ticket" onClick={close} className="flex w-full items-center justify-center gap-2 bg-ink py-3 text-sm uppercase tracking-widest text-cream transition hover:bg-crimson">
                   <Ticket size={15} /> Get your ticket
                 </Link>
-                <SoundToggle className="w-full justify-center" />
               </div>
             </motion.div>
           </>

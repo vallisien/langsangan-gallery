@@ -49,8 +49,8 @@ export default function App() {
       <ScrollProgress />
       <CustomCursor />
       <Guard />
-      <LightsToggle dark={dark} setDark={setDark} />
-      <Navbar />
+      <LightsToggle dark={dark} />
+      <Navbar dark={dark} setDark={setDark} />
       <ScrollReset />
 
       <main className="flex-1">
